@@ -18,7 +18,6 @@ tab1, tab2, tab3 = st.tabs([
     "🔍 3. Courtroom Point-2 Hash Re-Match"
 ])
 
-# --- TAB 1: UPLOAD, TRIAGE & EXPLICIT PART A E-SIGN ---
 with tab1:
     col1, col2 = st.columns([1, 1.35])
     with col1:
@@ -147,7 +146,6 @@ It preserves full judicial discretion and chain-of-custody verification.
         else:
             st.info("👈 Upload any image, audio, or PDF file on the left to run the live 3-stage scan.")
 
-# --- TAB 2: STRICT PART B EXPERT AUDIT ---
 with tab2:
     st.subheader("Empaneled IT Expert Verification Portal (BSA Section 63(4) Part B)")
     st.caption("Aligned with Pune Bar Association vs. Union of India (May 2026) — Independent IT expert must verify hash integrity before signing Part B.")
@@ -175,3 +173,6 @@ with tab2:
                     st.success(f"✅ Expert Hash Match Confirmed (`{expert_hash[:24]}...`)")
                     hash_confirmed = True
                 else:
+                    st.error("🚨 Hash Mismatch! The file provided to the expert does not match the Day-1 e-Filing upload.")
+
+            can_sign = bool(expert_name.strip()) and hash_confirmed
